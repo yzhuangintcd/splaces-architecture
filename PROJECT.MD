@@ -13,7 +13,7 @@ The core idea is simple: we piece individual components together to create a pag
 
 - Framework: Next.js
 - Styling: Tailwind CSS 
-- Form Submission (Contact Us page): React Hook Form + Resend API
+- Form Submission (Contact Us page): WhatsApp deep link from the contact form
 - Icons & UI: React Icons / Customer's own design
 - Scrolling Animation: Framer Motion or Lenis 
 - Font: 

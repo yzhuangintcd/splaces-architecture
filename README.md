@@ -39,13 +39,27 @@ cd splaces-architecture
 npm install
 ```
 
-3. Start the local development server:
+3. Create a local environment file and set your WhatsApp destination number:
+
+```bash
+cp .env.example .env.local
+```
+
+Then edit `.env.local`:
+
+```env
+NEXT_PUBLIC_WHATSAPP_NUMBER=60123456789
+```
+
+Use digits only, including country code.
+
+4. Start the local development server:
 
 ```bash
 npm run dev
 ```
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 The development server automatically reloads when source files change.
 
