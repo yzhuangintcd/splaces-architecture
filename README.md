@@ -53,6 +53,27 @@ NEXT_PUBLIC_WHATSAPP_NUMBER=60123456789
 
 Use digits only, including country code.
 
+### WhatsApp Setup (For Devs)
+
+The contact form reads this environment variable:
+
+```env
+NEXT_PUBLIC_WHATSAPP_NUMBER=<client's contact>
+```
+
+Rules:
+
+- Use digits only
+- Include country code
+- Do not include `+`, spaces, or dashes
+- Make sure the number is an active WhatsApp account
+
+After updating `.env.local`, restart the dev server:
+
+```bash
+npm run dev
+```
+
 4. Start the local development server:
 
 ```bash

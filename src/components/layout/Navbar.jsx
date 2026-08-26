@@ -10,7 +10,7 @@ export default function Navbar() {
           src={splaceArchLogo}
           alt="SPLACES Architecture Studio"
           priority
-          className="h-auto w-[180px] md:w-[300px]"
+          className="h-auto w-[210px] md:w-[360px]"
         />
       </Link>
       <nav className="flex items-center gap-7 text-xs uppercase tracking-[0.16em] text-stone-600">

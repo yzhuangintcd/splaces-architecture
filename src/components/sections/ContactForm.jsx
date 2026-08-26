@@ -4,12 +4,23 @@ import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "15551234567";
+const PLACEHOLDER_NUMBER = "12345678910";
 
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
 
   function handleSubmit(event) {
     event.preventDefault();
+    setError("");
+
+    const sanitizedNumber = WHATSAPP_NUMBER.replace(/\D/g, "");
+
+    if (!sanitizedNumber || sanitizedNumber === PLACEHOLDER_NUMBER || sanitizedNumber.length < 8) {
+      setSubmitted(false);
+      setError("WhatsApp is not configured yet. Set NEXT_PUBLIC_WHATSAPP_NUMBER in .env.local using digits and country code.");
+      return;
+    }
 
     const formData = new FormData(event.currentTarget);
     const firstName = String(formData.get("firstName") || "").trim();
@@ -29,7 +40,7 @@ export default function ContactForm() {
       message,
     ].join("\n");
 
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    const whatsappUrl = `https://wa.me/${sanitizedNumber}?text=${encodeURIComponent(text)}`;
 
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     setSubmitted(true);
@@ -96,6 +107,12 @@ export default function ContactForm() {
           <p className="text-xs leading-5 text-stone-500 md:col-span-2">
             By sending this form, you will continue in WhatsApp to complete your message.
           </p>
+
+          {error ? (
+            <p className="text-xs leading-5 text-red-700 md:col-span-2">
+              {error}
+            </p>
+          ) : null}
 
           <button
             type="submit"
