@@ -1,6 +1,29 @@
 export const heroImage =
   "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=85";
 
+export const heroSlides = [
+  {
+    image: heroImage,
+    eyebrow: "Architecture / 01",
+    title: "Spaces with a pulse.",
+    location: "Casa Nera / Lisbon",
+  },
+  {
+    image:
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=85",
+    eyebrow: "Interiors / 02",
+    title: "A quieter kind of luxury.",
+    location: "Private residence / Porto",
+  },
+  {
+    image:
+      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=85",
+    eyebrow: "Workplaces / 03",
+    title: "Room for what comes next.",
+    location: "The Greenhouse / Copenhagen",
+  },
+];
+
 export const aboutImages = {
   livingRoom:
     "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85",
