@@ -16,7 +16,7 @@ export default function Navbar() {
           src={splaceArchLogo}
           alt="SPLACES Architecture Studio"
           priority
-          className="h-auto w-[150px] brightness-0 invert md:w-[220px]"
+          className="h-auto w-[185px] brightness-0 invert md:w-[280px]"
         />
       </Link>
       <button type="button" aria-expanded={isOpen} aria-label={isOpen ? "Close navigation" : "Open navigation"} onClick={() => setIsOpen((open) => !open)} className="relative z-30 flex items-center gap-3 text-xs uppercase tracking-[0.16em]">

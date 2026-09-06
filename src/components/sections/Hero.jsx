@@ -49,7 +49,7 @@ export default function Hero() {
               <h1 className="display-font max-w-4xl text-[clamp(3.5rem,9vw,9rem)] leading-[0.84] tracking-[-0.06em]">{slide.title}</h1>
             </motion.div>
           </AnimatePresence>
-          <p className="max-w-[12rem] text-xs uppercase leading-5 tracking-[0.16em] text-white/65 md:pt-2">The partner to bring your dream into reality.</p>
+          <p className="max-w-[17rem] border-l border-emerald-300/80 pl-4 text-base font-semibold uppercase leading-6 tracking-[0.12em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.55)] md:pt-2">The partner to bring your dream into reality.</p>
         </div>
 
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
