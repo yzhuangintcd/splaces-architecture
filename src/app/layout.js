@@ -13,7 +13,7 @@ const headingFont = Bodoni_Moda({
 
 export const metadata = {
   title: "SPLACES Architecture Studio",
-  description: "The partner to bring your dream into reality.",
+  description: "The partner to bring your dreams to life.",
 };
 
 export default function RootLayout({ children }) {

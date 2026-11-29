@@ -50,3 +50,15 @@ body {
   font-family: var(--font-heading), Georgia, serif;
   font-weight: 400;
 }
+
+/* Custom cursor (AnimatedCursor.jsx): hide the native pointer, keep the text caret in fields */
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
+
+.has-custom-cursor input,
+.has-custom-cursor textarea,
+.has-custom-cursor [contenteditable="true"] {
+  cursor: text !important;
+}

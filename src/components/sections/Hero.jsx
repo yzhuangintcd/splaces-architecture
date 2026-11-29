@@ -30,7 +30,7 @@ export default function Hero() {
           <motion.img
             key={slide.image}
             src={slide.image}
-            alt="Architectural interior designed by SPLACES"
+            alt={`${slide.location}, designed by SPLACES`}
             initial={{ opacity: 0, scale: 1.05 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 1 }}
@@ -49,7 +49,7 @@ export default function Hero() {
               <h1 className="display-font max-w-4xl text-[clamp(3.5rem,9vw,9rem)] leading-[0.84] tracking-[-0.06em]">{slide.title}</h1>
             </motion.div>
           </AnimatePresence>
-          <p className="max-w-[17rem] border-l border-emerald-300/80 pl-4 text-base font-semibold uppercase leading-6 tracking-[0.12em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.55)] md:pt-2">The partner to bring your dream into reality.</p>
+          <p className="max-w-[17rem] border-l border-emerald-300/80 pl-4 text-base font-semibold uppercase leading-6 tracking-[0.12em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.55)] md:pt-2">The partner to bring your dreams to life.</p>
         </div>
 
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">

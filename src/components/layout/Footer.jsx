@@ -1,14 +1,15 @@
-import { AtSign, Link2, Music2 } from "lucide-react";
+import { Mail } from "lucide-react";
+import { contact } from "@/data/siteData";
 
+// Social icons removed until real profile links exist. To add one later, e.g. Instagram:
+// <a href="https://instagram.com/<handle>" target="_blank" rel="noopener noreferrer" aria-label="Instagram">…</a>
 export default function Footer() {
   return (
     <footer className="flex flex-col justify-between gap-6 border-t border-stone-300 px-6 py-8 text-xs uppercase tracking-[0.14em] text-stone-500 md:flex-row md:px-12">
       <p>© 2026 SPLACES Architecture Studio</p>
-      <div className="flex gap-5">
-        <a href="#facebook" aria-label="Facebook" className="hover:text-stone-950"><Link2 size={16} /></a>
-        <a href="#instagram" aria-label="Instagram" className="hover:text-stone-950"><AtSign size={16} /></a>
-        <a href="#tiktok" aria-label="TikTok" className="hover:text-stone-950"><Music2 size={16} /></a>
-      </div>
+      <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-2 normal-case tracking-[0.08em] hover:text-stone-950">
+        <Mail size={16} /> {contact.email}
+      </a>
     </footer>
   );
 }

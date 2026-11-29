@@ -1,5 +1,6 @@
 import About from "@/components/sections/About";
 import ContactForm from "@/components/sections/ContactForm";
+import Founders from "@/components/sections/Founders";
 import Hero from "@/components/sections/Hero";
 import Pillars from "@/components/sections/Pillars";
 import Portfolio from "@/components/sections/Portfolio";
@@ -14,6 +15,7 @@ export default function Home() {
         <Hero />
         <About />
         <Pillars />
+        <Founders />
         <Portfolio />
         <ContactForm />
       </main>
