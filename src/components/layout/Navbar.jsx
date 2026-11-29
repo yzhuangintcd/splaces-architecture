@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
-import AnimatedLogo from "@/components/AnimatedLogo";
+import { AnimatePresence, motion } from "motion/react";
+import { useLenis } from "lenis/react";
+import { useEffect, useRef, useState } from "react";
+import AnimatedLogo, { EASE, LOGO_BUILD_MS } from "@/components/AnimatedLogo";
 
 const LINKS = [
   ["About", "#about"],
@@ -12,26 +14,110 @@ const LINKS = [
   ["Contact", "#contact"],
 ];
 
+const INTRO_KEY = "splaces-intro-seen"; // intro plays once per browser session
+const INTRO_HOLD_MS = 450; // pause on the finished logo before it moves
+const LOGO_MOVE = { layout: { duration: 1, ease: EASE } };
+const LOGO_SIZE = "w-[165px] md:w-[250px]";
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  // pending: deciding (overlay covers the page) · intro: logo building full-screen · done: logo in the navbar
+  const [phase, setPhase] = useState("pending");
+  const introPlayed = useRef(false);
+  const lenis = useLenis();
+
+  useEffect(() => {
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(INTRO_KEY) === "1";
+    } catch {}
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (seen || reduceMotion) {
+      setPhase("done");
+      return undefined;
+    }
+
+    introPlayed.current = true;
+    setPhase("intro");
+    const timer = window.setTimeout(() => {
+      try {
+        sessionStorage.setItem(INTRO_KEY, "1");
+      } catch {}
+      setPhase("done");
+    }, LOGO_BUILD_MS + INTRO_HOLD_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  // Hold the page still while the intro plays.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (phase === "done") {
+      root.style.overflow = "";
+      lenis?.start();
+    } else {
+      root.style.overflow = "hidden";
+      lenis?.stop();
+    }
+  }, [phase, lenis]);
+
+  const done = phase === "done";
 
   return (
-    <header className="absolute inset-x-0 top-0 z-20 mx-auto flex max-w-[1600px] items-center justify-between px-6 py-7 text-white md:px-12 md:py-9">
-      <Link href="/" className="inline-flex items-center" aria-label="SPLACES home">
-        <AnimatedLogo className="h-auto w-[165px] md:w-[250px]" />
-      </Link>
-      <button type="button" aria-expanded={isOpen} aria-label={isOpen ? "Close navigation" : "Open navigation"} onClick={() => setIsOpen((open) => !open)} className="relative z-30 flex items-center gap-3 text-xs uppercase tracking-[0.16em]">
-        {isOpen ? "Close" : "Menu"} {isOpen ? <X size={18} /> : <Menu size={18} />}
-      </button>
-      {isOpen ? (
-        <nav className="absolute inset-x-0 top-0 -z-10 flex min-h-[100svh] flex-col justify-center gap-5 bg-stone-950 px-6 text-5xl md:px-12 md:text-7xl">
-          {LINKS.map(([label, href]) => (
-            <Link key={href} href={href} onClick={() => setIsOpen(false)} className="display-font tracking-[-0.04em] text-white transition-colors hover:text-emerald-300">
-              {label}
-            </Link>
-          ))}
-        </nav>
+    <>
+      {/* Intro backdrop: fades away as the logo travels to the navbar */}
+      <AnimatePresence>
+        {!done ? (
+          <motion.div
+            key="intro-backdrop"
+            aria-hidden="true"
+            className="fixed inset-0 z-[100] bg-stone-900"
+            exit={{ opacity: 0, transition: { duration: 0.8, delay: 0.25, ease: EASE } }}
+          />
+        ) : null}
+      </AnimatePresence>
+
+      {/* Intro logo, centred and large. Shares layoutId with the navbar logo, so it glides into place. */}
+      {phase === "intro" ? (
+        <div className="pointer-events-none fixed inset-0 z-[120] flex items-center justify-center px-6 text-white">
+          <motion.div layoutId="site-logo" transition={LOGO_MOVE} className="w-[min(82vw,880px)]">
+            <AnimatedLogo className="h-auto w-full" />
+          </motion.div>
+        </div>
       ) : null}
-    </header>
+
+      <header className="absolute inset-x-0 top-0 z-[110] mx-auto flex max-w-[1600px] items-center justify-between px-6 py-7 text-white md:px-12 md:py-9">
+        <Link href="/" className={`inline-flex items-center ${LOGO_SIZE}`} aria-label="SPLACES home">
+          {done ? (
+            <motion.div layoutId="site-logo" transition={LOGO_MOVE} className="w-full">
+              <AnimatedLogo className="h-auto w-full" skipEntrance={introPlayed.current} />
+            </motion.div>
+          ) : (
+            <span className="block aspect-[1680/270] w-full" />
+          )}
+        </Link>
+        <motion.button
+          type="button"
+          aria-expanded={isOpen}
+          aria-label={isOpen ? "Close navigation" : "Open navigation"}
+          onClick={() => setIsOpen((open) => !open)}
+          className="relative z-30 flex items-center gap-3 text-xs uppercase tracking-[0.16em]"
+          initial={false}
+          animate={{ opacity: done ? 1 : 0 }}
+          transition={{ duration: 0.6, delay: done ? 0.6 : 0 }}
+        >
+          {isOpen ? "Close" : "Menu"} {isOpen ? <X size={18} /> : <Menu size={18} />}
+        </motion.button>
+        {isOpen ? (
+          <nav className="absolute inset-x-0 top-0 -z-10 flex min-h-[100svh] flex-col justify-center gap-5 bg-stone-950 px-6 text-5xl md:px-12 md:text-7xl">
+            {LINKS.map(([label, href]) => (
+              <Link key={href} href={href} onClick={() => setIsOpen(false)} className="display-font tracking-[-0.04em] text-white transition-colors hover:text-emerald-300">
+                {label}
+              </Link>
+            ))}
+          </nav>
+        ) : null}
+      </header>
+    </>
   );
 }

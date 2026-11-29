@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 
 // Rebuilt from splace-arch-logo.png so each piece can move independently.
 // Coordinates match the original artwork (viewBox crops its white margin).
-const EASE = [0.76, 0, 0.24, 1];
+export const EASE = [0.76, 0, 0.24, 1];
 
 // Arial/Helvetica Bold advance widths (per 1000 em), scaled to the wordmark width.
 const GLYPHS = [["S", 667], ["P", 667], ["L", 611], ["A", 722], ["C", 722], ["E", 667], ["S", 667]];
@@ -16,7 +16,16 @@ const LETTERS = GLYPHS.reduce((acc, [char, width]) => {
   return [...acc, { char, x, width: width * UNIT }];
 }, []);
 
+// Timeline (seconds)
+const TYPE_START = 0.75; // squares are in place, typing begins
+const TYPE_STEP = 0.11; // one letter every 110ms
+const TYPE_END = TYPE_START + LETTERS.length * TYPE_STEP;
+const SUBTITLE_START = TYPE_END + 0.15;
+/** Total time for the logo to finish building, in ms (used by the page intro). */
+export const LOGO_BUILD_MS = Math.round((SUBTITLE_START + 0.6) * 1000);
+
 const SQUARE_TRAVEL = 177; // distance between the top and bottom rows of the mark
+const CARET_WIDTH = 16;
 
 const bigSquare = {
   hidden: { scale: 0 },
@@ -34,17 +43,43 @@ const swap = (distance) => ({
   hover: { y: distance, transition: { duration: 0.55, ease: EASE } },
 });
 
+// Typed out: each letter appears on its beat.
 const letter = (index) => ({
-  hidden: { y: 230 },
-  visible: { y: 0, transition: { duration: 0.75, delay: 0.45 + index * 0.06, ease: EASE } },
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { duration: 0.01, delay: TYPE_START + index * TYPE_STEP } },
 });
+
+// Block caret: one per typing position, each shown only on its letter's beat,
+// so it always sits exactly behind the last typed letter. The final one blinks out.
+const CARET_POSITIONS = [TEXT_X - 6 - CARET_WIDTH, ...LETTERS.map(({ x, width }) => x + width + 6)].map((x) => x);
+const caret = (index) => {
+  const isLast = index === CARET_POSITIONS.length - 1;
+  return {
+    hidden: { opacity: 0 },
+    visible: {
+      // Leading 0 keeps it hidden through the delay (a keyframe list applies its first value immediately).
+      opacity: isLast ? [0, 1, 1, 0, 0, 1, 1, 0] : [0, 1, 1, 0],
+      transition: {
+        delay: TYPE_START + (index - 1) * TYPE_STEP,
+        duration: isLast ? 0.75 : TYPE_STEP,
+        ease: "linear",
+        times: isLast ? [0, 0.01, 0.3, 0.31, 0.6, 0.61, 0.9, 0.91] : [0, 0.01, 0.99, 1],
+      },
+    },
+  };
+};
 
 const subtitle = {
   hidden: { opacity: 0, y: 18 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.7, delay: 1.05, ease: EASE } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay: SUBTITLE_START, ease: EASE } },
 };
 
-export default function AnimatedLogo({ className = "" }) {
+const fontStyle = { fontFamily: "Arial, Helvetica, sans-serif" };
+
+/**
+ * @param skipEntrance render fully built (e.g. after the page intro already played it)
+ */
+export default function AnimatedLogo({ className = "", skipEntrance = false }) {
   const reduceMotion = useReducedMotion();
 
   return (
@@ -53,17 +88,12 @@ export default function AnimatedLogo({ className = "" }) {
       role="img"
       aria-label="SPLACES Architecture Studio"
       className={className}
-      initial={reduceMotion ? false : "hidden"}
+      initial={reduceMotion || skipEntrance ? false : "hidden"}
       animate="visible"
       whileHover={reduceMotion ? undefined : "hover"}
       fill="currentColor"
     >
       <title>SPLACES Architecture Studio</title>
-      <defs>
-        <clipPath id="splaces-wordmark-clip">
-          <rect x="600" y="110" width="1200" height="200" />
-        </clipPath>
-      </defs>
 
       {/* Mark */}
       <motion.rect x="237" y="125" width="236" height="237" variants={bigSquare} style={{ originX: 0, originY: 1 }} />
@@ -74,29 +104,19 @@ export default function AnimatedLogo({ className = "" }) {
         <motion.rect x="535" y="125" width="60" height="60" variants={swap(SQUARE_TRAVEL)} />
       </motion.g>
 
-      {/* Wordmark: letters rise from behind a mask */}
-      <g clipPath="url(#splaces-wordmark-clip)">
-        {LETTERS.map(({ char, x }, index) => (
-          <motion.text
-            key={`${char}-${index}`}
-            x={x}
-            y="302"
-            variants={letter(index)}
-            style={{ fontFamily: "Arial, Helvetica, sans-serif", fontWeight: 700, fontSize: 246 }}
-          >
-            {char}
-          </motion.text>
-        ))}
-      </g>
+      {/* Wordmark, typed out */}
+      {LETTERS.map(({ char, x }, index) => (
+        <motion.text key={`${char}-${index}`} x={x} y="302" variants={letter(index)} style={{ ...fontStyle, fontWeight: 700, fontSize: 246 }}>
+          {char}
+        </motion.text>
+      ))}
+      {skipEntrance || reduceMotion
+        ? null
+        : CARET_POSITIONS.map((x, index) => (
+            <motion.rect key={`caret-${index}`} x={x} y="125" width={CARET_WIDTH} height="177" variants={caret(index)} />
+          ))}
 
-      <motion.text
-        x="632"
-        y="362"
-        textLength="1113"
-        lengthAdjust="spacing"
-        variants={subtitle}
-        style={{ fontFamily: "Arial, Helvetica, sans-serif", fontWeight: 500, fontSize: 56 }}
-      >
+      <motion.text x="632" y="362" textLength="1113" lengthAdjust="spacing" variants={subtitle} style={{ ...fontStyle, fontWeight: 500, fontSize: 56 }}>
         ARCHITECTURE STUDIO
       </motion.text>
     </motion.svg>

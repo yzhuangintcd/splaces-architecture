@@ -1,6 +1,6 @@
 # SPLACES Architecture Studio
 
-SPLACES is a portfolio and contact website for an architecture studio. It presents the studio's design philosophy, services, selected projects, and a contact form for starting new enquiries.
+SPLACES is a portfolio and contact website for an architecture studio founded by Elton R.E Subin and Janani Sudhakar. It presents the studio's design philosophy, its founders, selected projects, and a contact form for starting new enquiries over WhatsApp or email.
 
 ## Framework and Tools
 
@@ -9,7 +9,7 @@ This repo uses:
 - [Next.js](https://nextjs.org/) 16 with the App Router
 - [React](https://react.dev/) 19
 - [Tailwind CSS](https://tailwindcss.com/) for styling
-- [Motion](https://motion.dev/) for scroll-based reveal animations
+- [Motion](https://motion.dev/) for the logo intro, custom cursor and scroll reveals
 - [Lenis](https://lenis.darkroom.engineering/) for smooth scrolling
 - [Lucide React](https://lucide.dev/) for interface icons
 
@@ -18,8 +18,6 @@ The application is written in JavaScript and uses the `src/` directory structure
 ## Local Development
 
 ### Prerequisites
-
-Install the following before setting up the project:
 
 - Node.js 20 or newer
 - npm 10 or newer
@@ -39,50 +37,26 @@ cd splaces-architecture
 npm install
 ```
 
-3. Create a local environment file and set your WhatsApp destination number:
+3. (Optional) Create a local environment file:
 
 ```bash
 cp .env.example .env.local
 ```
 
-Then edit `.env.local`:
+The studio's email and WhatsApp numbers already live in `src/data/siteData.js` (`contact`), and the contact form uses them by default. Set these only to override them, for example to test with your own number:
 
 ```env
-NEXT_PUBLIC_WHATSAPP_NUMBER=60123456789
+NEXT_PUBLIC_WHATSAPP_NUMBER=918925284046
+NEXT_PUBLIC_CONTACT_EMAIL=splacesstudio@gmail.com
 ```
 
-Use digits only, including country code.
+WhatsApp rules: digits only, include the country code, no `+`, spaces or dashes, and it must be an active WhatsApp account. Restart the dev server after editing `.env.local`.
 
-### WhatsApp Setup (For Devs)
-
-The contact form reads this environment variable:
-
-```env
-NEXT_PUBLIC_WHATSAPP_NUMBER=<client's contact>
-```
-
-Rules:
-
-- Use digits only
-- Include country code
-- Do not include `+`, spaces, or dashes
-- Make sure the number is an active WhatsApp account
-
-After updating `.env.local`, restart the dev server:
+4. Start the local development server and open [http://localhost:3000](http://localhost:3000):
 
 ```bash
 npm run dev
 ```
-
-4. Start the local development server:
-
-```bash
-npm run dev
-```
-
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-The development server automatically reloads when source files change.
 
 ## Useful Commands
 
@@ -91,28 +65,72 @@ npm run dev      # Start the development server
 npm run lint     # Run ESLint
 npm run build    # Create a production build
 npm run start    # Serve the production build locally
-```
-
-Run the production server after creating a build:
-
-```bash
-npm run build
-npm run start
+npm audit        # Check dependencies for known vulnerabilities (0 as of 29 Nov 2026)
 ```
 
 ## Project Structure
 
 ```text
+public/
+├── founders/               # Founder portraits (elton.jpg, janani.jpg)
+└── projects/               # Project images, resized for the web
 src/
 ├── app/
-│   ├── globals.css        # Global Tailwind and site styles
-│   ├── layout.js          # Root layout, metadata, and smooth scrolling
-│   └── page.js            # Landing page composition
+│   ├── globals.css         # Global Tailwind styles + custom cursor rules
+│   ├── layout.js           # Root layout, metadata, smooth scrolling, cursor
+│   └── page.js             # Landing page composition
 ├── components/
-│   ├── layout/             # Navbar and footer
-│   ├── sections/           # Hero, about, pillars, portfolio, and contact
+│   ├── layout/             # Navbar (incl. logo intro) and footer
+│   ├── sections/           # Hero, About, Pillars, Founders, Portfolio, Contact
+│   ├── AnimatedLogo.jsx    # Logo rebuilt as SVG: build + typing animation, hover swap
+│   ├── AnimatedCursor.jsx  # Square cursor that inverts the colours beneath it
 │   ├── ParallaxImages.jsx  # Overlapping image animation
 │   └── ScrollReveal.jsx    # Reusable scroll reveal wrapper
 └── data/
-    └── siteData.js         # Site content and project data
+    └── siteData.js         # All site content: contact, hero, founders, projects
 ```
+
+### Editing content
+
+Almost all text and images are in `src/data/siteData.js`:
+
+- `contact`: studio email and WhatsApp numbers
+- `heroSlides`: hero slideshow images and headlines
+- `founders`: name, credentials, focus areas, portrait path (`bio` is optional and shows when set)
+- `recentWorks`: projects. Set `fit: "contain"` for drawings and plans so they show in full instead of being cropped.
+
+Add new images to `public/` (around 2000px wide JPEGs at most) and reference them as `/projects/<name>.jpg`.
+
+## Changelog
+
+### 29 Nov 2026
+
+- **Real content:** five projects (The Interlace, The Anukriti, The Ludic, The Solace, The Interlude) with taglines, typologies and descriptions. Stock photos were replaced with the studio's renders in the hero, About and Recent works sections.
+- **Founders:** portraits (in full colour), names, degrees and focus areas for Elton and Janani.
+- **Copy updates:** "Spaces with character." and "The partner to bring your dreams to life." (hero and page metadata).
+- **Contact:** studio email and both WhatsApp numbers are shown on the page, and the form defaults to them.
+- **Footer:** placeholder social icons removed and replaced with the studio email.
+- **Logo intro:** the page opens on a full-screen panel where the logo builds and "SPLACES" types out, then the logo glides into the navbar. It plays once per browser session and is skipped for reduced-motion users.
+- **Cursor:** redesigned as a square taken from the logo (solid square plus frame). It inverts the colours beneath it, so it's visible on every section (it used to disappear on the cream sections). The frame grows over links and project images, and text fields keep the normal text cursor.
+- **Recent works:** a uniform grid with 4:3 images.
+
+### 27 Nov 2026
+
+- Added the Founders section and the "Founders" menu link. Section numbering is now About 01, Pillars 02, Founders 03, Work 04, Contact 05.
+- Made the Recent works spacing uniform (it used to be staggered).
+- Rebuilt the logo as an animated SVG (built from the original PNG).
+- Added "Send via email" to the contact form alongside WhatsApp.
+- Replaced the `animated-cursor` package with a custom cursor that enlarges on hover.
+- **Security:** upgraded Next.js 16.3.2 → 16.4.6 (critical advisory) and regenerated `package-lock.json`. `npm audit` went from 13 vulnerabilities to 0.
+
+## To Confirm With the Founders
+
+1. **Project typologies:** the brief lists The Interlace (a duplex house) and The Solace (a hospital) as "School Design", which looks like a copy-paste slip. The site currently uses "Residential Architecture" and "Healthcare / Architecture & Interior Design".
+2. **Image matches:** the floor plan is assumed to be The Interlude, and the corridor render (`solace-corridor.jpg`, used in About) is assumed to be The Solace.
+3. **More imagery:** The Anukriti (gopuram sketch) and The Interlude (floor plan) have one drawing each. A render or photo for either would strengthen those cards.
+4. **Mission, Goals and About copy:** the existing text ("We shape thoughtful spaces…", "To bring clarity…", "Personalized interiors for the way you live", "We believe the best spaces feel inevitable…") was placeholder copy from the initial build and is very likely AI-written. The founders asked to be told if so, so they can provide their own wording.
+5. **Founder bios:** optional short bios, which show under each name when added to `siteData.js`.
+6. **Founder photos:** the current photos are in different settings (outdoor vs studio). Matching portraits would make the section look more consistent.
+7. **WhatsApp routing:** the form sends to +91 89252 84046 by default. Confirm that's the right number for enquiries, or whether it should go to +91 93612 46499.
+8. **Social media:** if the studio has Instagram, LinkedIn or other profiles, share the links so they can be added to the footer.
+9. **Project locations and years:** not shown at the moment. Add them if the founders want them displayed.
