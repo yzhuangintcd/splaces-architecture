@@ -83,8 +83,8 @@ src/
 │   ├── layout/             # Navbar (incl. logo intro) and footer
 │   ├── sections/           # Hero, About, Pillars, Founders, Portfolio, Contact
 │   ├── AnimatedLogo.jsx    # Logo rebuilt as SVG: build + typing animation, hover swap
-│   ├── AnimatedCursor.jsx  # Square cursor that inverts the colours beneath it
-│   ├── ParallaxImages.jsx  # Overlapping image animation
+│   ├── AnimatedCursor.jsx  # Solid circle cursor that inverts the colours beneath it
+│   ├── ParallaxImages.jsx  # About image with gentle scroll drift
 │   └── ScrollReveal.jsx    # Reusable scroll reveal wrapper
 └── data/
     └── siteData.js         # All site content: contact, hero, founders, projects
@@ -103,11 +103,15 @@ Add new images to `public/` (around 2000px wide JPEGs at most) and reference the
 
 ## Changelog
 
-### 8 Dec 2026
+### 8 Dec 2026 (founder feedback)
 
+- **Colour:** every section now has the same creamy off-white background (`--off-white` in `globals.css`). Dark blue, brown and green are used for text and details only.
+- **Recent works:** now a horizontal slide-through with arrow buttons, trackpad or swipe scrolling, and a green progress line. Project images enlarge slightly on hover.
+- **About:** a single image (The Solace corridor) with a gentle scroll drift, instead of two overlapping images.
+- **Cursor:** a solid circle at the founders' request. It inverts the colours beneath it so it shows on both light and dark areas, and grows over links and images.
+- **The Anukriti:** "In progress" tag removed at the founders' request (`status` is still supported if needed later).
 - **Footer:** Instagram and LinkedIn links added.
 - **Contact section:** shows only the primary WhatsApp number (+91 89252 84046).
-- **Recent works:** cards support a `status` tag. The Anukriti is marked "In progress".
 
 ### 29 Nov 2026
 
@@ -142,6 +146,6 @@ Add new images to `public/` (around 2000px wide JPEGs at most) and reference the
 
 - **Typologies confirmed:** The Interlace is "Residential Architecture" and The Solace is "Healthcare / Architecture & Interior Design".
 - **Images confirmed:** The Interlude uses its standalone plan and The Anukriti uses its sketch. No renders exist for either.
-- **The Anukriti** is a work in progress (gopuram design under way). Its card shows an "In progress" tag (`status` in `siteData.js`); remove it when the project is complete.
+- **The Anukriti** is a work in progress (gopuram design under way). The founders asked for no "In progress" tag to be shown.
 - **Primary WhatsApp:** +91 89252 84046 is the number shown on the site and used by the contact form. The second number is kept in `siteData.js` but not displayed.
 - **Social links:** Instagram and LinkedIn were added to the footer (`contact.social`).

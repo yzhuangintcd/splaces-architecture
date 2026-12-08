@@ -5,14 +5,15 @@
   --dark-blue: rgb(29 45 71);
   --cream: rgb(238 226 201);
   --brown: rgb(127 95 64);
-  --background: var(--cream);
+  --off-white: rgb(248 244 236); /* creamy white: the background of every section */
+  --background: var(--off-white);
   --foreground: var(--dark-blue);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-stone-50: var(--cream);
+  --color-stone-50: var(--off-white);
   --color-stone-300: color-mix(in srgb, var(--brown) 35%, var(--cream));
   --color-stone-400: color-mix(in srgb, var(--brown) 55%, var(--cream));
   --color-stone-500: var(--brown);

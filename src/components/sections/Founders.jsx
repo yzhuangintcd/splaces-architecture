@@ -18,7 +18,7 @@ function Portrait({ founder }) {
 
 export default function Founders() {
   return (
-    <section id="founders" className="bg-[var(--green)] px-6 py-20 md:px-12 md:py-32">
+    <section id="founders" className="border-t border-stone-300 px-6 py-20 md:px-12 md:py-32">
       <div className="mx-auto max-w-[1440px]">
         <FadeInUp className="mb-14 md:mb-20">
           <p className="mb-5 text-xs uppercase tracking-[0.18em] text-emerald-800">03 / The founders</p>

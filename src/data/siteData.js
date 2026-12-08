@@ -33,8 +33,8 @@ export const heroSlides = [
 ];
 
 export const aboutImages = {
-  livingRoom: "/projects/solace-corridor.jpg",
-  bedroom: "/projects/interlace.jpg",
+  main: "/projects/solace-corridor.jpg",
+  alt: "Calm, light-filled corridor from The Solace hospital interiors",
 };
 
 export const pillars = [
@@ -89,7 +89,6 @@ export const recentWorks = [
       "Detailing a Dravidian Hindu temple gopuram for an existing temple with a flat roof, through a thorough analysis of temple motifs, their significance and their intentional use in the design.",
     image: "/projects/anukriti-gopuram.jpg",
     fit: "contain",
-    status: "In progress", // shown as a tag on the card; remove when complete
   },
   {
     title: "The Ludic",
