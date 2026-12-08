@@ -72,11 +72,9 @@ export default function ContactForm() {
                 {CONTACT_EMAIL} <ArrowUpRight size={15} />
               </a>
             ) : null}
-            {contact.whatsapp.map((number) => (
-              <a key={number} href={`https://wa.me/${number.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border-b border-stone-900 pb-2">
-                WhatsApp {number} <ArrowUpRight size={15} />
-              </a>
-            ))}
+            <a href={`https://wa.me/${contact.whatsapp[0].replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border-b border-stone-900 pb-2">
+              WhatsApp {contact.whatsapp[0]} <ArrowUpRight size={15} />
+            </a>
           </div>
         </div>
 

@@ -1,7 +1,12 @@
 // Contact details. ContactForm falls back to these when .env.local is not set.
 export const contact = {
   email: "splacesstudio@gmail.com",
+  // First number is the primary: it's the one shown on the site and used by the contact form.
   whatsapp: ["+91 89252 84046", "+91 93612 46499"],
+  social: [
+    { label: "Instagram", href: "https://www.instagram.com/splaces_architecture.studio/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/splaces-architecture-studio/" },
+  ],
 };
 
 export const heroImage = "/projects/ludic.jpg";
@@ -84,6 +89,7 @@ export const recentWorks = [
       "Detailing a Dravidian Hindu temple gopuram for an existing temple with a flat roof, through a thorough analysis of temple motifs, their significance and their intentional use in the design.",
     image: "/projects/anukriti-gopuram.jpg",
     fit: "contain",
+    status: "In progress", // shown as a tag on the card; remove when complete
   },
   {
     title: "The Ludic",

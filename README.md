@@ -94,14 +94,20 @@ src/
 
 Almost all text and images are in `src/data/siteData.js`:
 
-- `contact`: studio email and WhatsApp numbers
+- `contact`: studio email, WhatsApp numbers (the first is the primary) and social links
 - `heroSlides`: hero slideshow images and headlines
 - `founders`: name, credentials, focus areas, portrait path (`bio` is optional and shows when set)
-- `recentWorks`: projects. Set `fit: "contain"` for drawings and plans so they show in full instead of being cropped.
+- `recentWorks`: projects. Set `fit: "contain"` for drawings and plans so they show in full instead of being cropped, and `status: "In progress"` to tag unfinished work.
 
 Add new images to `public/` (around 2000px wide JPEGs at most) and reference them as `/projects/<name>.jpg`.
 
 ## Changelog
+
+### 8 Dec 2026
+
+- **Footer:** Instagram and LinkedIn links added.
+- **Contact section:** shows only the primary WhatsApp number (+91 89252 84046).
+- **Recent works:** cards support a `status` tag. The Anukriti is marked "In progress".
 
 ### 29 Nov 2026
 
@@ -125,12 +131,17 @@ Add new images to `public/` (around 2000px wide JPEGs at most) and reference the
 
 ## To Confirm With the Founders
 
-1. **Project typologies:** the brief lists The Interlace (a duplex house) and The Solace (a hospital) as "School Design", which looks like a copy-paste slip. The site currently uses "Residential Architecture" and "Healthcare / Architecture & Interior Design".
-2. **Image matches:** the floor plan is assumed to be The Interlude, and the corridor render (`solace-corridor.jpg`, used in About) is assumed to be The Solace.
-3. **More imagery:** The Anukriti (gopuram sketch) and The Interlude (floor plan) have one drawing each. A render or photo for either would strengthen those cards.
-4. **Mission, Goals and About copy:** the existing text ("We shape thoughtful spaces…", "To bring clarity…", "Personalized interiors for the way you live", "We believe the best spaces feel inevitable…") was placeholder copy from the initial build and is very likely AI-written. The founders asked to be told if so, so they can provide their own wording.
-5. **Founder bios:** optional short bios, which show under each name when added to `siteData.js`.
-6. **Founder photos:** the current photos are in different settings (outdoor vs studio). Matching portraits would make the section look more consistent.
-7. **WhatsApp routing:** the form sends to +91 89252 84046 by default. Confirm that's the right number for enquiries, or whether it should go to +91 93612 46499.
-8. **Social media:** if the studio has Instagram, LinkedIn or other profiles, share the links so they can be added to the footer.
-9. **Project locations and years:** not shown at the moment. Add them if the founders want them displayed.
+### Waiting on (founders replied 8 Dec 2026; they're sending these)
+
+1. **Project locations and years:** to be added to each project in `recentWorks`.
+2. **Mission, Goals and About copy:** their own wording, to replace the placeholder text ("We shape thoughtful spaces…", "To bring clarity…", "Personalized interiors for the way you live", "We believe the best spaces feel inevitable…").
+3. **Founder bios:** two or three sentences each. Add as `bio` in `founders`.
+4. **Founder photos:** a matching pair, either a new shoot or matched existing photos, within a few days. Replace `public/founders/elton.jpg` and `janani.jpg` (portrait orientation, same background, framing and light).
+
+### Resolved (8 Dec 2026)
+
+- **Typologies confirmed:** The Interlace is "Residential Architecture" and The Solace is "Healthcare / Architecture & Interior Design".
+- **Images confirmed:** The Interlude uses its standalone plan and The Anukriti uses its sketch. No renders exist for either.
+- **The Anukriti** is a work in progress (gopuram design under way). Its card shows an "In progress" tag (`status` in `siteData.js`); remove it when the project is complete.
+- **Primary WhatsApp:** +91 89252 84046 is the number shown on the site and used by the contact form. The second number is kept in `siteData.js` but not displayed.
+- **Social links:** Instagram and LinkedIn were added to the footer (`contact.social`).

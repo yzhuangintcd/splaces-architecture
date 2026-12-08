@@ -21,13 +21,16 @@ export default function Portfolio() {
             <FadeInUp key={work.title} delay={(index % 3) * 0.1}>
               <article>
                 {/* data-cursor (no label) makes the cursor ring enlarge over the image */}
-                <div data-cursor="" className={`aspect-[4/3] overflow-hidden ${work.fit === "contain" ? "bg-white p-5" : "bg-stone-700"}`}>
+                <div data-cursor="" className={`relative aspect-[4/3] overflow-hidden ${work.fit === "contain" ? "bg-white p-5" : "bg-stone-700"}`}>
                   <img
                     src={work.image}
                     alt={`${work.title}: ${work.tagline}`}
                     loading="lazy"
                     className={`h-full w-full ${work.fit === "contain" ? "object-contain" : "object-cover"}`}
                   />
+                  {work.status ? (
+                    <span className="absolute left-4 top-4 bg-stone-900 px-3 py-1.5 text-xs text-stone-50">{work.status}</span>
+                  ) : null}
                 </div>
                 <div className="mt-5 border-t border-stone-700 px-1 pt-4">
                   <p className="text-[10px] uppercase tracking-[0.16em] text-stone-400">{work.category}</p>
