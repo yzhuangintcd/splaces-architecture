@@ -21,7 +21,7 @@ export default function Founders() {
     <section id="founders" className="border-t border-stone-300 px-6 py-20 md:px-12 md:py-32">
       <div className="mx-auto max-w-[1440px]">
         <FadeInUp className="mb-14 md:mb-20">
-          <p className="mb-5 text-xs uppercase tracking-[0.18em] text-emerald-800">03 / The founders</p>
+          <p className="mb-5 text-xs uppercase tracking-[0.18em] text-emerald-800">04 / The founders</p>
           <h2 className="display-font max-w-2xl text-5xl leading-[0.98] tracking-[-0.04em] md:text-7xl">The people behind the spaces.</h2>
         </FadeInUp>
 

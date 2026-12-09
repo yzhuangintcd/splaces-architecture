@@ -56,6 +56,48 @@ export const pillars = [
   },
 ];
 
+// Services section: hovering a service shows its example project on the drawing sheet.
+// Summaries and captions are draft copy for the founders to confirm.
+export const services = [
+  {
+    title: "Architecture",
+    summary: "Homes and buildings, designed end to end",
+    project: "The Interlace",
+    caption: "A duplex home for a joint family",
+    image: "/projects/interlace.jpg",
+  },
+  {
+    title: "Interior design",
+    summary: "Calm, considered interiors",
+    project: "The Solace",
+    caption: "Hospital interiors that support healing",
+    image: "/projects/solace-reception.jpg",
+  },
+  {
+    title: "Urban design",
+    summary: "Places that bring people together",
+    project: "The Ludic",
+    caption: "A school campus designed for exploration",
+    image: "/projects/ludic.jpg",
+  },
+  {
+    title: "Landscape architecture",
+    summary: "Bringing nature into every space",
+    project: "The Interlude",
+    caption: "A retreat where every room looks onto green",
+    image: "/projects/interlude-plan.jpg",
+    fit: "contain",
+  },
+  {
+    title: "Heritage architecture",
+    summary: "Traditional forms, carefully detailed",
+    project: "The Anukriti",
+    caption: "A Dravidian temple gopuram",
+    image: "/projects/anukriti-gopuram.jpg",
+    fit: "contain",
+  },
+];
+
 export const founders = [
   {
     name: "Elton R.E Subin",

@@ -9,6 +9,7 @@ import AnimatedLogo, { EASE, LOGO_BUILD_MS } from "@/components/AnimatedLogo";
 
 const LINKS = [
   ["About", "#about"],
+  ["Services", "#services"],
   ["Founders", "#founders"],
   ["Work", "#work"],
   ["Contact", "#contact"],

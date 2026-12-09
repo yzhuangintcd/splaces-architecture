@@ -41,7 +41,7 @@ export default function Portfolio() {
       <div className="mx-auto max-w-[1600px]">
         <div className="mb-12 flex items-end justify-between gap-6 px-6 md:mb-14 md:px-12">
           <div>
-            <p className="mb-5 text-xs uppercase tracking-[0.18em] text-emerald-700">04 / Selected work</p>
+            <p className="mb-5 text-xs uppercase tracking-[0.18em] text-emerald-700">05 / Selected work</p>
             <h2 className="display-font text-5xl tracking-[-0.04em] md:text-7xl">Recent works.</h2>
           </div>
           <div className="flex gap-2">

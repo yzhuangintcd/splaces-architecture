@@ -62,7 +62,7 @@ export default function ContactForm() {
     <section id="contact" className="px-6 py-20 md:px-12 md:py-32">
       <div className="mx-auto grid max-w-[1440px] gap-16 md:grid-cols-[0.8fr_1.2fr]">
         <div>
-          <p className="mb-5 text-xs uppercase tracking-[0.18em] text-emerald-700">05 / Start a conversation</p>
+          <p className="mb-5 text-xs uppercase tracking-[0.18em] text-emerald-700">06 / Start a conversation</p>
           <h2 className="display-font max-w-lg text-5xl leading-[0.98] tracking-[-0.04em] md:text-7xl">
             Let&apos;s create something beautiful together.
           </h2>

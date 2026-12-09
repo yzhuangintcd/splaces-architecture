@@ -81,7 +81,7 @@ src/
 │   └── page.js             # Landing page composition
 ├── components/
 │   ├── layout/             # Navbar (incl. logo intro) and footer
-│   ├── sections/           # Hero, About, Pillars, Founders, Portfolio, Contact
+│   ├── sections/           # Hero, About, Pillars, Services, Founders, Portfolio, Contact
 │   ├── AnimatedLogo.jsx    # Logo rebuilt as SVG: build + typing animation, hover swap
 │   ├── AnimatedCursor.jsx  # Solid circle cursor that inverts the colours beneath it
 │   ├── ParallaxImages.jsx  # About image with gentle scroll drift
@@ -96,12 +96,19 @@ Almost all text and images are in `src/data/siteData.js`:
 
 - `contact`: studio email, WhatsApp numbers (the first is the primary) and social links
 - `heroSlides`: hero slideshow images and headlines
+- `services`: the Services list: title, one-line summary, and the example project shown on the drawing sheet
 - `founders`: name, credentials, focus areas, portrait path (`bio` is optional and shows when set)
 - `recentWorks`: projects. Set `fit: "contain"` for drawings and plans so they show in full instead of being cropped, and `status: "In progress"` to tag unfinished work.
 
 Add new images to `public/` (around 2000px wide JPEGs at most) and reference them as `/projects/<name>.jpg`.
 
 ## Changelog
+
+### 9 Dec 2026
+
+- **New Services section** (after "Our foundation"), inspired by the founders' reference site: a list of services beside an architectural "drawing sheet". Hovering, tabbing to or tapping a service swaps the sheet's image to an example project and updates the title block (project, service, sheet number). On mobile the sheet sits between the heading and the list.
+- **Menu:** "Services" link added.
+- **Section numbering:** About 01, Pillars 02, Services 03, Founders 04, Work 05, Contact 06.
 
 ### 8 Dec 2026 (founder feedback)
 
@@ -136,6 +143,8 @@ Add new images to `public/` (around 2000px wide JPEGs at most) and reference the
 ## To Confirm With the Founders
 
 ### Waiting on (founders replied 8 Dec 2026; they're sending these)
+
+0. **Services copy and pairings:** confirm the five services (Architecture, Interior design, Urban design, Landscape architecture, Heritage architecture), their one-line summaries, and which project illustrates each. Also confirm whether to add "Design execution" and "Project management", which are listed as founder focus areas but have no example image yet.
 
 1. **Project locations and years:** to be added to each project in `recentWorks`.
 2. **Mission, Goals and About copy:** their own wording, to replace the placeholder text ("We shape thoughtful spaces…", "To bring clarity…", "Personalized interiors for the way you live", "We believe the best spaces feel inevitable…").
