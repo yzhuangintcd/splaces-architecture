@@ -30,7 +30,7 @@ export default function Services() {
               <motion.img
                 key={service.image}
                 src={service.image}
-                alt={index === active ? `${service.project}: ${service.caption}` : ""}
+                alt={index === active ? `${service.title} by SPLACES` : ""}
                 aria-hidden={index !== active}
                 initial={false}
                 animate={{ opacity: index === active ? 1 : 0, scale: index === active || reduceMotion ? 1 : 1.04 }}
@@ -40,15 +40,11 @@ export default function Services() {
             ))}
           </div>
 
-          <figcaption className="mt-3 grid grid-cols-[1fr_auto] border border-stone-900 text-stone-900 sm:grid-cols-[1.4fr_1fr_auto]">
+          <figcaption className="mt-3 grid grid-cols-[1fr_auto] border border-stone-900 text-stone-900">
             <div className="border-r border-stone-900 px-4 py-3">
-              <span className="block text-[10px] uppercase tracking-[0.16em] text-stone-500">Project</span>
-              <span className="display-font mt-1 block text-xl">{current.project}</span>
-              <span className="mt-0.5 block text-sm text-stone-600">{current.caption}</span>
-            </div>
-            <div className="hidden border-r border-stone-900 px-4 py-3 sm:block">
-              <span className="block text-[10px] uppercase tracking-[0.16em] text-stone-500">Service</span>
-              <span className="mt-1 block text-sm">{current.title}</span>
+              <span className="block text-[10px] uppercase tracking-[0.16em] text-stone-500">Drawing</span>
+              <span className="display-font mt-1 block text-xl">{current.title}</span>
+              <span className="mt-0.5 block text-sm text-stone-600">{current.summary}</span>
             </div>
             <div className="px-4 py-3 text-right">
               <span className="block text-[10px] uppercase tracking-[0.16em] text-stone-500">Sheet</span>

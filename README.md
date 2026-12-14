@@ -73,6 +73,7 @@ npm audit        # Check dependencies for known vulnerabilities (0 as of 29 Nov 
 ```text
 public/
 ├── founders/               # Founder portraits (elton.jpg, janani.jpg)
+├── services/               # One image per service
 └── projects/               # Project images, resized for the web
 src/
 ├── app/
@@ -96,13 +97,19 @@ Almost all text and images are in `src/data/siteData.js`:
 
 - `contact`: studio email, WhatsApp numbers (the first is the primary) and social links
 - `heroSlides`: hero slideshow images and headlines
-- `services`: the Services list: title, one-line summary, and the example project shown on the drawing sheet
+- `services`: the Services list: title, one-line summary and image (in `public/services/`)
 - `founders`: name, credentials, focus areas, portrait path (`bio` is optional and shows when set)
 - `recentWorks`: projects. Set `fit: "contain"` for drawings and plans so they show in full instead of being cropped, and `status: "In progress"` to tag unfinished work.
 
 Add new images to `public/` (around 2000px wide JPEGs at most) and reference them as `/projects/<name>.jpg`.
 
 ## Changelog
+
+### 14 Dec 2026 (founders' content update)
+
+- **Opening image:** the founders' house render is now the first hero slide, with "Spaces with character." The Ludic, The Interlace and The Solace follow it in the slideshow.
+- **Services:** each service now has its own image supplied by the founders, so Services no longer repeats the Recent works images. "Heritage architecture" was renamed "Architectural concept and visualization", and the order follows their "What we do" list. The drawing-sheet title block shows the service name and summary.
+- **Our foundation:** the founders' own Mission, Goals and "What we do" text replaces the placeholder copy. Two small grammar fixes were made: "create" instead of "creates" in Mission, and the comma after "design" removed in Goals.
 
 ### 9 Dec 2026
 
@@ -142,16 +149,19 @@ Add new images to `public/` (around 2000px wide JPEGs at most) and reference the
 
 ## To Confirm With the Founders
 
-### Waiting on (founders replied 8 Dec 2026; they're sending these)
+### Waiting on
 
-0. **Services copy and pairings:** confirm the five services (Architecture, Interior design, Urban design, Landscape architecture, Heritage architecture), their one-line summaries, and which project illustrates each. Also confirm whether to add "Design execution" and "Project management", which are listed as founder focus areas but have no example image yet.
-
-1. **Project locations and years:** to be added to each project in `recentWorks`.
-2. **Mission, Goals and About copy:** their own wording, to replace the placeholder text ("We shape thoughtful spaces…", "To bring clarity…", "Personalized interiors for the way you live", "We believe the best spaces feel inevitable…").
+1. **Founder photos:** new professional photos will be taken at the office opening on 26 Dec 2026. Replace `public/founders/elton.jpg` and `janani.jpg` (portrait orientation, same background, framing and light). The current photos stay until then.
+2. **Project locations and years:** to be added to each project in `recentWorks`.
 3. **Founder bios:** two or three sentences each. Add as `bio` in `founders`.
-4. **Founder photos:** a matching pair, either a new shoot or matched existing photos, within a few days. Replace `public/founders/elton.jpg` and `janani.jpg` (portrait orientation, same background, framing and light).
+4. **About section copy:** "Personalized interiors for the way you live" and "We believe the best spaces feel inevitable…" are still placeholder text.
+5. **Service summaries:** the one-line summaries under each service are draft copy for the founders to confirm.
+6. **Hero image size:** the opening image is 1378px wide, which looks slightly soft on large screens. A version around 2400px wide would be sharper.
 
-### Resolved (8 Dec 2026)
+### Resolved
+
+- **Mission, Goals and What we do:** founders' wording added (14 Dec 2026).
+- **Services vs Recent works overlap:** resolved with dedicated service images (14 Dec 2026).
 
 - **Typologies confirmed:** The Interlace is "Residential Architecture" and The Solace is "Healthcare / Architecture & Interior Design".
 - **Images confirmed:** The Interlude uses its standalone plan and The Anukriti uses its sketch. No renders exist for either.

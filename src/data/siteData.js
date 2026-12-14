@@ -9,24 +9,30 @@ export const contact = {
   ],
 };
 
-export const heroImage = "/projects/ludic.jpg";
+export const heroImage = "/projects/home-hero.jpg";
 
+// location is optional: leave it out to show no caption.
 export const heroSlides = [
   {
     image: heroImage,
     eyebrow: "Architecture / 01",
     title: "Spaces with character.",
+  },
+  {
+    image: "/projects/ludic.jpg",
+    eyebrow: "School design / 02",
+    title: "The spirit of play and learn.",
     location: "The Ludic / School design",
   },
   {
     image: "/projects/interlace.jpg",
-    eyebrow: "Residential / 02",
+    eyebrow: "Residential / 03",
     title: "Lives woven together.",
     location: "The Interlace / Residence",
   },
   {
     image: "/projects/solace-reception.jpg",
-    eyebrow: "Interiors / 03",
+    eyebrow: "Interiors / 04",
     title: "Care, held in the calm.",
     location: "The Solace / Hospital interiors",
   },
@@ -37,63 +43,55 @@ export const aboutImages = {
   alt: "Calm, light-filled corridor from The Solace hospital interiors",
 };
 
+// Founders' wording (14 Dec 2026).
 export const pillars = [
   {
     number: "01",
     title: "Mission",
-    text: "We shape thoughtful spaces that make everyday life feel more considered, connected, and distinctly yours.",
+    text: "To create meaningful spaces that blend with the client's routines and lifestyle. The spaces reflect a part of yourself and create a lasting impression.",
   },
   {
     number: "02",
     title: "Goals",
-    text: "To bring clarity to complex ideas and create architecture that is both enduring and deeply human.",
+    text: "To make every space we design a joy to inhabit and every experience memorable.",
   },
   {
     number: "03",
     title: "What we do",
-    text: "Architecture, urban design, interior environments, and landscape design, brought together as one point of view.",
-    items: ["Architecture", "Urban design", "Interiors", "Landscape"],
+    text: "With international work experience and master's degree knowledge, our projects are thought through from the initial stages. We specialize in:",
+    items: ["Interior design", "Architecture", "Urban design", "Landscape architecture"],
   },
 ];
 
-// Services section: hovering a service shows its example project on the drawing sheet.
-// Summaries and captions are draft copy for the founders to confirm.
+// Services section: hovering a service shows its image on the drawing sheet.
+// Images supplied by the founders (14 Dec 2026). Summaries are draft copy for them to confirm.
 export const services = [
-  {
-    title: "Architecture",
-    summary: "Homes and buildings, designed end to end",
-    project: "The Interlace",
-    caption: "A duplex home for a joint family",
-    image: "/projects/interlace.jpg",
-  },
   {
     title: "Interior design",
     summary: "Calm, considered interiors",
-    project: "The Solace",
-    caption: "Hospital interiors that support healing",
-    image: "/projects/solace-reception.jpg",
+    image: "/services/interior-design.jpg",
+  },
+  {
+    title: "Architecture",
+    summary: "Homes and buildings, designed end to end",
+    image: "/services/architecture.jpg",
   },
   {
     title: "Urban design",
     summary: "Places that bring people together",
-    project: "The Ludic",
-    caption: "A school campus designed for exploration",
-    image: "/projects/ludic.jpg",
+    image: "/services/urban-design.jpg",
+    fit: "contain",
   },
   {
     title: "Landscape architecture",
     summary: "Bringing nature into every space",
-    project: "The Interlude",
-    caption: "A retreat where every room looks onto green",
-    image: "/projects/interlude-plan.jpg",
+    image: "/services/landscape-architecture.jpg",
     fit: "contain",
   },
   {
-    title: "Heritage architecture",
-    summary: "Traditional forms, carefully detailed",
-    project: "The Anukriti",
-    caption: "A Dravidian temple gopuram",
-    image: "/projects/anukriti-gopuram.jpg",
+    title: "Architectural concept and visualization",
+    summary: "Ideas developed into drawings and renders",
+    image: "/services/concept-visualization.jpg",
     fit: "contain",
   },
 ];

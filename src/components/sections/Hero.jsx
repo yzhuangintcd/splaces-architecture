@@ -30,7 +30,7 @@ export default function Hero() {
           <motion.img
             key={slide.image}
             src={slide.image}
-            alt={`${slide.location}, designed by SPLACES`}
+            alt={`${slide.location || "Project"} designed by SPLACES`}
             initial={{ opacity: 0, scale: 1.05 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 1 }}
@@ -55,7 +55,7 @@ export default function Hero() {
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="flex items-center gap-3 text-xs uppercase tracking-[0.16em] text-white/75"><ArrowDownRight size={16} /> Scroll to explore</div>
           <div className="flex items-end justify-between gap-8 md:min-w-[22rem]">
-            <p className="text-xs uppercase tracking-[0.16em] text-white/65">{slide.location}</p>
+            <p className="text-xs uppercase tracking-[0.16em] text-white/65">{slide.location ?? ""}</p>
             <div className="flex items-center gap-3">
               {heroSlides.map((item, index) => <button key={item.title} type="button" aria-label={`Show slide ${index + 1}`} onClick={() => setActiveSlide(index)} className={`h-px transition-all ${index === activeSlide ? "w-12 bg-emerald-300" : "w-5 bg-white/50"}`} />)}
               <ArrowRight size={16} className="ml-2 text-emerald-300" />
