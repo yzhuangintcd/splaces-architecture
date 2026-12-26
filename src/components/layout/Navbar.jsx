@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useLenis } from "lenis/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import AnimatedLogo, { EASE, LOGO_BUILD_MS } from "@/components/AnimatedLogo";
 
 const LINKS = [
@@ -17,14 +17,17 @@ const LINKS = [
 
 const INTRO_KEY = "splaces-intro-seen"; // intro plays once per browser session
 const INTRO_HOLD_MS = 450; // pause on the finished logo before it moves
+// If the page's JavaScript starts later than this (slow connection), skip the intro
+// instead of making visitors wait. Keep in sync with the .intro-failsafe delay in globals.css.
+const INTRO_DEADLINE_MS = 2500;
 const LOGO_MOVE = { layout: { duration: 1, ease: EASE } };
 const LOGO_SIZE = "w-[165px] md:w-[250px]";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  // pending: deciding (overlay covers the page) · intro: logo building full-screen · done: logo in the navbar
+  // pending: server-rendered start (dark panel; fades out on its own via CSS if JS is slow)
+  // intro: logo building full-screen · done: logo in the navbar
   const [phase, setPhase] = useState("pending");
-  const introPlayed = useRef(false);
   const lenis = useLenis();
 
   useEffect(() => {
@@ -34,12 +37,13 @@ export default function Navbar() {
     } catch {}
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (seen || reduceMotion) {
+    const lateStart = performance.now() > INTRO_DEADLINE_MS;
+
+    if (seen || reduceMotion || lateStart) {
       setPhase("done");
       return undefined;
     }
 
-    introPlayed.current = true;
     setPhase("intro");
     const timer = window.setTimeout(() => {
       try {
@@ -72,7 +76,7 @@ export default function Navbar() {
           <motion.div
             key="intro-backdrop"
             aria-hidden="true"
-            className="fixed inset-0 z-[100] bg-stone-900"
+            className={`${phase === "pending" ? "intro-failsafe " : ""}fixed inset-0 z-[100] bg-stone-900`}
             exit={{ opacity: 0, transition: { duration: 0.8, delay: 0.25, ease: EASE } }}
           />
         ) : null}
@@ -91,8 +95,11 @@ export default function Navbar() {
         <Link href="/" className={`inline-flex items-center ${LOGO_SIZE}`} aria-label="SPLACES home">
           {done ? (
             <motion.div layoutId="site-logo" transition={LOGO_MOVE} className="w-full">
-              <AnimatedLogo className="h-auto w-full" skipEntrance={introPlayed.current} />
+              <AnimatedLogo className="h-auto w-full" skipEntrance />
             </motion.div>
+          ) : phase === "pending" ? (
+            // Server-rendered and fully built, so the navbar is complete even if the intro never runs.
+            <AnimatedLogo className="h-auto w-full" skipEntrance />
           ) : (
             <span className="block aspect-[1680/270] w-full" />
           )}

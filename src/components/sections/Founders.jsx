@@ -3,7 +3,7 @@ import { FadeInUp } from "@/components/ScrollReveal";
 
 function Portrait({ founder }) {
   if (founder.image) {
-    return <img src={founder.image} alt={`Portrait of ${founder.name}`} className="h-full w-full object-cover object-[center_20%]" />;
+    return <img loading="lazy" src={founder.image} alt={`Portrait of ${founder.name}`} className="h-full w-full object-cover object-[center_20%]" />;
   }
 
   // Placeholder until the real portrait arrives — set `image` in siteData.js.

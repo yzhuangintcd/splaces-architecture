@@ -105,6 +105,15 @@ Add new images to `public/` (around 2000px wide JPEGs at most) and reference the
 
 ## Changelog
 
+### 26 Dec 2026 (mobile fixes)
+
+- **Recent works on phones:** the first card was sitting flush against the screen edge. It now keeps the same side margin as the heading (`scroll-px-6` on the slider track).
+- **Blank dark screen on slow connections:** the intro panel appeared at once but waited for all the page's JavaScript, so on slow mobile data (or Chrome DevTools phone mode with network throttling) visitors saw a blank screen for 10–48s. Now:
+  - If the JavaScript hasn't started within 2.5s, the intro is skipped and the panel fades out by itself. This is pure CSS (`.intro-failsafe`), so it works even with JavaScript off. The deadline is `INTRO_DEADLINE_MS` in `Navbar.jsx` and must match the delay in `globals.css`.
+  - The navbar logo is in the page from the start, so the site is complete without the intro.
+  - Images below the fold (About, Services, Founders) load lazily, so they don't compete with the JavaScript. This alone cut the Slow 4G wait from 10.6s to under 3s.
+  - Result: the site is visible within about 6s on every connection tested, and the intro still plays on normal and 4G connections.
+
 ### 14 Dec 2026 (founders' content update)
 
 - **Opening image:** the founders' house render is now the first hero slide, with "Spaces with character." The Ludic, The Interlace and The Solace follow it in the slideshow.
@@ -134,7 +143,7 @@ Add new images to `public/` (around 2000px wide JPEGs at most) and reference the
 - **Copy updates:** "Spaces with character." and "The partner to bring your dreams to life." (hero and page metadata).
 - **Contact:** studio email and both WhatsApp numbers are shown on the page, and the form defaults to them.
 - **Footer:** placeholder social icons removed and replaced with the studio email.
-- **Logo intro:** the page opens on a full-screen panel where the logo builds and "SPLACES" types out, then the logo glides into the navbar. It plays once per browser session and is skipped for reduced-motion users.
+- **Logo intro:** the page opens on a full-screen panel where the logo builds and "SPLACES" types out, then the logo glides into the navbar. It plays once per browser session and is skipped for reduced-motion users. To see it again while testing, use a new private window or run `sessionStorage.removeItem('splaces-intro-seen')` in the browser console and reload.
 - **Cursor:** redesigned as a square taken from the logo (solid square plus frame). It inverts the colours beneath it, so it's visible on every section (it used to disappear on the cream sections). The frame grows over links and project images, and text fields keep the normal text cursor.
 - **Recent works:** a uniform grid with 4:3 images.
 

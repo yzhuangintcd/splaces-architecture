@@ -30,6 +30,7 @@ export default function Services() {
               <motion.img
                 key={service.image}
                 src={service.image}
+                loading="lazy"
                 alt={index === active ? `${service.title} by SPLACES` : ""}
                 aria-hidden={index !== active}
                 initial={false}

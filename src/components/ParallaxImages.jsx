@@ -15,6 +15,7 @@ export default function OverlappingImages() {
     <div ref={containerRef} className="relative aspect-[4/3] w-full overflow-hidden">
       <motion.img
         src={aboutImages.main}
+        loading="lazy"
         alt={aboutImages.alt}
         style={{ y: imageY }}
         className="absolute inset-x-0 -top-[8%] h-[116%] w-full object-cover"
