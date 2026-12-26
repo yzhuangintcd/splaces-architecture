@@ -60,7 +60,7 @@ export default function Portfolio() {
             onScroll={update}
             tabIndex={0}
             aria-label="Projects"
-            className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-6 pb-2 outline-none [scrollbar-width:none] md:gap-8 md:scroll-px-12 md:px-12 [&::-webkit-scrollbar]:hidden"
+            className="flex snap-x snap-mandatory scroll-px-6 gap-6 overflow-x-auto scroll-smooth px-6 pb-2 outline-none [scrollbar-width:none] md:scroll-px-12 md:gap-8 md:px-12 [&::-webkit-scrollbar]:hidden"
           >
             {recentWorks.map((work) => (
               <article key={work.title} className="group w-[82vw] shrink-0 snap-start sm:w-[58vw] lg:w-[38vw] xl:w-[34vw]">
