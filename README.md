@@ -119,6 +119,8 @@ Add new images to `public/` (around 2000px wide JPEGs at most) and reference the
 - **Founders:** new portraits from the office opening, cropped to 4:5 so both faces are the same size and at the same height.
 - **First hero photo:** now the Melodius render (`public/projects/melodius.jpg`). The house picture stays as the opening background (`introImage` in `siteData.js`), so the two are no longer the same.
 - **About:** the studio's own office (`public/studio/office.jpg`) replaces the Solace corridor. The whole photo is shown, slightly brightened, and the scroll drift was removed because it cropped the image.
+- **Opening on reload:** the opening picture used to flash up without the logo when the page was reloaded, because the animation only played once per tab. It now plays on every load, starting from the top of the page. The logo builds in CSS from the first paint, so it also plays on slow connections; the deadline (`INTRO_DEADLINE_MS`) is now 3.5s.
+- **Menu:** covers the whole screen at any width (it stopped at 1600px), the page behind it no longer scrolls, and Escape closes it.
 
 ### 26 Dec 2026 (mobile fixes)
 
@@ -158,7 +160,7 @@ Add new images to `public/` (around 2000px wide JPEGs at most) and reference the
 - **Copy updates:** "Spaces with character." and "The partner to bring your dreams to life." (hero and page metadata).
 - **Contact:** studio email and both WhatsApp numbers are shown on the page, and the form defaults to them.
 - **Footer:** placeholder social icons removed and replaced with the studio email.
-- **Logo intro:** the page opens on a full-screen panel where the logo builds and "SPLACES" types out, then the logo glides into the navbar. It plays once per browser session and is skipped for reduced-motion users. To see it again while testing, use a new private window or run `sessionStorage.removeItem('splaces-intro-seen')` in the browser console and reload.
+- **Logo intro:** the page opens on a full-screen panel where the logo builds and "SPLACES" types out, then the logo glides into the navbar. It is skipped for reduced-motion users.
 - **Cursor:** redesigned as a square taken from the logo (solid square plus frame). It inverts the colours beneath it, so it's visible on every section (it used to disappear on the cream sections). The frame grows over links and project images, and text fields keep the normal text cursor.
 - **Recent works:** a uniform grid with 4:3 images.
 
@@ -180,11 +182,12 @@ Add new images to `public/` (around 2000px wide JPEGs at most) and reference the
 3. **About section copy:** "Personalized interiors for the way you live" and "We believe the best spaces feel inevitable…" are still placeholder text.
 4. **Service summaries:** the one-line summaries under each service are draft copy for the founders to confirm.
 5. **Hero image size:** the opening and first hero images are 1672px wide. Versions around 2400px wide would be sharper on large monitors.
-6. **Melodius:** confirm the project name, and whether it should also appear in Recent works (needs a description and typology).
-7. **Office photo:** retake once the chairs are unwrapped and the decorations are down, then replace `public/studio/office.jpg` (3:2 landscape).
+6. **Office photo:** retake once the chairs are unwrapped and the decorations are down, then replace `public/studio/office.jpg` (3:2 landscape).
 
 ### Resolved
 
+- **Melodius:** hero photo only, not in Recent works (29 Dec 2026).
+- **Founder photo:** the founders are happy to keep the current picture (29 Dec 2026).
 - **Founder photos:** new portraits added (29 Dec 2026).
 - **Mission, Goals and What we do:** founders' wording added (14 Dec 2026).
 - **Services vs Recent works overlap:** resolved with dedicated service images (14 Dec 2026).

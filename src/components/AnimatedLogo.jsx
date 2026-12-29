@@ -16,7 +16,8 @@ const LETTERS = GLYPHS.reduce((acc, [char, width]) => {
   return [...acc, { char, x, width: width * UNIT }];
 }, []);
 
-// Timeline (seconds)
+// Timeline (seconds). The build itself is plain CSS (.logo-* in globals.css), so it starts
+// with the first paint instead of waiting for the page's JavaScript.
 const TYPE_START = 0.75; // squares are in place, typing begins
 const TYPE_STEP = 0.11; // one letter every 110ms
 const TYPE_END = TYPE_START + LETTERS.length * TYPE_STEP;
@@ -26,61 +27,24 @@ export const LOGO_BUILD_MS = Math.round((SUBTITLE_START + 0.6) * 1000);
 
 const SQUARE_TRAVEL = 177; // distance between the top and bottom rows of the mark
 const CARET_WIDTH = 16;
-
-const bigSquare = {
-  hidden: { scale: 0 },
-  visible: { scale: 1, transition: { duration: 0.8, ease: EASE } },
-};
-
-const enter = (from, delay) => ({
-  hidden: { ...from, opacity: 0 },
-  visible: { x: 0, y: 0, opacity: 1, transition: { duration: 0.6, delay, ease: EASE } },
-});
+// One caret per typing position, each shown only on its letter's beat; the last one blinks out.
+const CARETS = [TEXT_X - 6 - CARET_WIDTH, ...LETTERS.map(({ x, width }) => x + width + 6)];
 
 // On hover the two small squares trade places — a small "shift of space".
 const swap = (distance) => ({
-  visible: { y: 0, transition: { duration: 0.55, ease: EASE } },
+  rest: { y: 0, transition: { duration: 0.55, ease: EASE } },
   hover: { y: distance, transition: { duration: 0.55, ease: EASE } },
 });
 
-// Typed out: each letter appears on its beat.
-const letter = (index) => ({
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.01, delay: TYPE_START + index * TYPE_STEP } },
-});
-
-// Block caret: one per typing position, each shown only on its letter's beat,
-// so it always sits exactly behind the last typed letter. The final one blinks out.
-const CARET_POSITIONS = [TEXT_X - 6 - CARET_WIDTH, ...LETTERS.map(({ x, width }) => x + width + 6)].map((x) => x);
-const caret = (index) => {
-  const isLast = index === CARET_POSITIONS.length - 1;
-  return {
-    hidden: { opacity: 0 },
-    visible: {
-      // Leading 0 keeps it hidden through the delay (a keyframe list applies its first value immediately).
-      opacity: isLast ? [0, 1, 1, 0, 0, 1, 1, 0] : [0, 1, 1, 0],
-      transition: {
-        delay: TYPE_START + (index - 1) * TYPE_STEP,
-        duration: isLast ? 0.75 : TYPE_STEP,
-        ease: "linear",
-        times: isLast ? [0, 0.01, 0.3, 0.31, 0.6, 0.61, 0.9, 0.91] : [0, 0.01, 0.99, 1],
-      },
-    },
-  };
-};
-
-const subtitle = {
-  hidden: { opacity: 0, y: 18 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay: SUBTITLE_START, ease: EASE } },
-};
-
 const fontStyle = { fontFamily: "Arial, Helvetica, sans-serif" };
+const seconds = (value) => `${value.toFixed(2)}s`;
 
 /**
- * @param skipEntrance render fully built (e.g. after the page intro already played it)
+ * @param build play the opening build (squares, typing, subtitle); otherwise render it finished
  */
-export default function AnimatedLogo({ className = "", skipEntrance = false }) {
+export default function AnimatedLogo({ className = "", build = false }) {
   const reduceMotion = useReducedMotion();
+  const step = (name, delay) => (build ? { className: name, style: { animationDelay: seconds(delay) } } : {});
 
   return (
     <motion.svg
@@ -88,37 +52,52 @@ export default function AnimatedLogo({ className = "", skipEntrance = false }) {
       role="img"
       aria-label="SPLACES Architecture Studio"
       className={className}
-      initial={reduceMotion || skipEntrance ? false : "hidden"}
-      animate="visible"
+      initial={false}
+      animate="rest"
       whileHover={reduceMotion ? undefined : "hover"}
       fill="currentColor"
     >
       <title>SPLACES Architecture Studio</title>
 
       {/* Mark */}
-      <motion.rect x="237" y="125" width="236" height="237" variants={bigSquare} style={{ originX: 0, originY: 1 }} />
-      <motion.g variants={enter({ x: -70 }, 0.35)}>
+      <g {...step("logo-grow", 0)}>
+        <rect x="237" y="125" width="236" height="237" />
+      </g>
+      <g {...step("logo-from-left", 0.35)}>
         <motion.rect x="118" y="302" width="60" height="60" variants={swap(-SQUARE_TRAVEL)} />
-      </motion.g>
-      <motion.g variants={enter({ y: -70 }, 0.5)}>
+      </g>
+      <g {...step("logo-from-top", 0.5)}>
         <motion.rect x="535" y="125" width="60" height="60" variants={swap(SQUARE_TRAVEL)} />
-      </motion.g>
+      </g>
 
       {/* Wordmark, typed out */}
       {LETTERS.map(({ char, x }, index) => (
-        <motion.text key={`${char}-${index}`} x={x} y="302" variants={letter(index)} style={{ ...fontStyle, fontWeight: 700, fontSize: 246 }}>
-          {char}
-        </motion.text>
+        <g key={`${char}-${index}`} {...step("logo-letter", TYPE_START + index * TYPE_STEP)}>
+          <text x={x} y="302" style={{ ...fontStyle, fontWeight: 700, fontSize: 246 }}>{char}</text>
+        </g>
       ))}
-      {skipEntrance || reduceMotion
-        ? null
-        : CARET_POSITIONS.map((x, index) => (
-            <motion.rect key={`caret-${index}`} x={x} y="125" width={CARET_WIDTH} height="177" variants={caret(index)} />
-          ))}
+      {build
+        ? CARETS.map((x, index) => {
+            const last = index === CARETS.length - 1;
+            return (
+              <rect
+                key={`caret-${index}`}
+                x={x}
+                y="125"
+                width={CARET_WIDTH}
+                height="177"
+                className={last ? "logo-caret-last" : "logo-caret"}
+                style={{ animationDelay: seconds(TYPE_START + (index - 1) * TYPE_STEP), animationDuration: seconds(last ? 0.75 : TYPE_STEP) }}
+              />
+            );
+          })
+        : null}
 
-      <motion.text x="632" y="362" textLength="1113" lengthAdjust="spacing" variants={subtitle} style={{ ...fontStyle, fontWeight: 500, fontSize: 56 }}>
-        ARCHITECTURE STUDIO
-      </motion.text>
+      <g {...step("logo-subtitle", SUBTITLE_START)}>
+        <text x="632" y="362" textLength="1113" lengthAdjust="spacing" style={{ ...fontStyle, fontWeight: 500, fontSize: 56 }}>
+          ARCHITECTURE STUDIO
+        </text>
+      </g>
     </motion.svg>
   );
 }

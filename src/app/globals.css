@@ -64,23 +64,118 @@ body {
   cursor: text !important;
 }
 
-/* Safety net for the logo intro (Navbar.jsx). The dark panel is server-rendered; if the
-   page's JavaScript hasn't started by 2.5s (slow connection, or JS failed), it fades out on
-   its own and the intro is skipped. When JS starts in time it removes this class first.
-   Keep the delay in sync with INTRO_DEADLINE_MS in Navbar.jsx. */
+/* Logo intro (Navbar.jsx + AnimatedLogo.jsx). It is server-rendered and runs in CSS, so it
+   plays from the first paint. When the page's JavaScript starts, it takes over for the glide
+   into the navbar. If it hasn't started by 3.5s, the intro fades out on its own.
+   Keep that delay in sync with INTRO_DEADLINE_MS in Navbar.jsx. */
 .intro-failsafe {
-  animation: intro-failsafe 0.6s ease 2.5s forwards;
+  animation: intro-hide 0.6s ease 3.5s forwards;
 }
 
-@keyframes intro-failsafe {
+.intro-late {
+  animation: logo-show 0.6s ease 3.5s both;
+}
+
+@keyframes intro-hide {
   to {
     opacity: 0;
     visibility: hidden;
   }
 }
 
+.logo-grow {
+  animation: logo-grow 0.8s cubic-bezier(0.76, 0, 0.24, 1) both;
+  transform-box: fill-box;
+  transform-origin: left bottom;
+}
+
+.logo-from-left {
+  animation: logo-from-left 0.6s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+.logo-from-top {
+  animation: logo-from-top 0.6s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+.logo-subtitle {
+  animation: logo-subtitle 0.6s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+.logo-letter {
+  animation: logo-show 0.01s linear both;
+}
+
+.logo-caret,
+.logo-caret-last {
+  opacity: 0;
+  animation: logo-caret linear;
+}
+
+.logo-caret-last {
+  animation-name: logo-caret-last;
+}
+
+@keyframes logo-show {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes logo-grow {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes logo-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-70px);
+  }
+}
+
+@keyframes logo-from-top {
+  from {
+    opacity: 0;
+    transform: translateY(-70px);
+  }
+}
+
+@keyframes logo-subtitle {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes logo-caret {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes logo-caret-last {
+  0%,
+  30%,
+  61%,
+  90% {
+    opacity: 1;
+  }
+  31%,
+  60%,
+  91%,
+  100% {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .intro-failsafe {
     display: none;
+  }
+
+  .intro-late {
+    animation: none;
   }
 }
