@@ -64,7 +64,7 @@ export default function Portfolio() {
           >
             {recentWorks.map((work) => (
               <article key={work.title} className="group w-[82vw] shrink-0 snap-start sm:w-[58vw] lg:w-[38vw] xl:w-[34vw]">
-                <div data-cursor="" className={`aspect-[4/3] overflow-hidden ${work.fit === "contain" ? "bg-white p-5" : "bg-stone-300"}`}>
+                <div data-cursor="" className={`aspect-[3/2] overflow-hidden md:aspect-[4/3] ${work.fit === "contain" ? "bg-white p-3 md:p-5" : "bg-stone-300"}`}>
                   <img
                     src={work.image}
                     alt={`${work.title}: ${work.tagline}`}

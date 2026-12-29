@@ -9,7 +9,11 @@ export const contact = {
   ],
 };
 
-export const heroImage = "/projects/home-hero.jpg";
+// Background behind the logo during the opening animation.
+export const introImage = "/projects/home-hero.jpg";
+
+// First photo inside the site.
+export const heroImage = "/projects/melodius.jpg";
 
 // location is optional: leave it out to show no caption.
 export const heroSlides = [
@@ -39,8 +43,8 @@ export const heroSlides = [
 ];
 
 export const aboutImages = {
-  main: "/projects/solace-corridor.jpg",
-  alt: "Calm, light-filled corridor from The Solace hospital interiors",
+  main: "/studio/office.jpg",
+  alt: "The SPLACES studio: a long meeting table in front of a black-framed glass partition, with shelving and a terracotta screen behind",
 };
 
 // Founders' wording (14 Dec 2026).

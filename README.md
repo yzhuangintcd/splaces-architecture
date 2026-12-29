@@ -74,6 +74,7 @@ npm audit        # Check dependencies for known vulnerabilities (0 as of 29 Nov 
 public/
 ├── founders/               # Founder portraits (elton.jpg, janani.jpg)
 ├── services/               # One image per service
+├── studio/                 # Office photo shown in the About section
 └── projects/               # Project images, resized for the web
 src/
 ├── app/
@@ -85,7 +86,7 @@ src/
 │   ├── sections/           # Hero, About, Pillars, Services, Founders, Portfolio, Contact
 │   ├── AnimatedLogo.jsx    # Logo rebuilt as SVG: build + typing animation, hover swap
 │   ├── AnimatedCursor.jsx  # Solid circle cursor that inverts the colours beneath it
-│   ├── ParallaxImages.jsx  # About image with gentle scroll drift
+│   ├── ParallaxImages.jsx  # About image (static)
 │   └── ScrollReveal.jsx    # Reusable scroll reveal wrapper
 └── data/
     └── siteData.js         # All site content: contact, hero, founders, projects
@@ -96,6 +97,8 @@ src/
 Almost all text and images are in `src/data/siteData.js`:
 
 - `contact`: studio email, WhatsApp numbers (the first is the primary) and social links
+- `introImage`: background behind the logo in the opening animation
+- `aboutImages`: photo in the About section
 - `heroSlides`: hero slideshow images and headlines
 - `services`: the Services list: title, one-line summary and image (in `public/services/`)
 - `founders`: name, credentials, focus areas, portrait path (`bio` is optional and shows when set)
@@ -104,6 +107,18 @@ Almost all text and images are in `src/data/siteData.js`:
 Add new images to `public/` (around 2000px wide JPEGs at most) and reference them as `/projects/<name>.jpg`.
 
 ## Changelog
+
+### 29 Dec 2026 (founder feedback)
+
+- **Opening animation:** the founders' house picture now sits behind the logo, under a navy tint (`bg-stone-900/60` in `Navbar.jsx`; file: `home-hero.jpg`, now the sharper 1672px version).
+- **Services:** blank margins trimmed off the temple sketch (`concept-visualization.jpg`), so it fills the drawing sheet.
+- **Phones, hero:** the photo sits in a landscape 4:3 frame with the text below it on off-white. Before, a wide photo filled a tall screen and only about a quarter of it showed. Tablet and desktop are unchanged.
+- **Phones, founders:** the two portraits are side by side instead of stacked.
+- **Phones, Recent works:** wider frames, so less of each photo is cropped.
+- **Services:** the title block under the drawing sheet (service name and sheet number) was removed at the founders' request.
+- **Founders:** new portraits from the office opening, cropped to 4:5 so both faces are the same size and at the same height.
+- **First hero photo:** now the Melodius render (`public/projects/melodius.jpg`). The house picture stays as the opening background (`introImage` in `siteData.js`), so the two are no longer the same.
+- **About:** the studio's own office (`public/studio/office.jpg`) replaces the Solace corridor. The whole photo is shown, slightly brightened, and the scroll drift was removed because it cropped the image.
 
 ### 26 Dec 2026 (mobile fixes)
 
@@ -160,15 +175,17 @@ Add new images to `public/` (around 2000px wide JPEGs at most) and reference the
 
 ### Waiting on
 
-1. **Founder photos:** new professional photos will be taken at the office opening on 26 Dec 2026. Replace `public/founders/elton.jpg` and `janani.jpg` (portrait orientation, same background, framing and light). The current photos stay until then.
-2. **Project locations and years:** to be added to each project in `recentWorks`.
-3. **Founder bios:** two or three sentences each. Add as `bio` in `founders`.
-4. **About section copy:** "Personalized interiors for the way you live" and "We believe the best spaces feel inevitable…" are still placeholder text.
-5. **Service summaries:** the one-line summaries under each service are draft copy for the founders to confirm.
-6. **Hero image size:** the opening image is 1378px wide, which looks slightly soft on large screens. A version around 2400px wide would be sharper.
+1. **Project locations and years:** to be added to each project in `recentWorks`.
+2. **Founder bios:** two or three sentences each. Add as `bio` in `founders`.
+3. **About section copy:** "Personalized interiors for the way you live" and "We believe the best spaces feel inevitable…" are still placeholder text.
+4. **Service summaries:** the one-line summaries under each service are draft copy for the founders to confirm.
+5. **Hero image size:** the opening and first hero images are 1672px wide. Versions around 2400px wide would be sharper on large monitors.
+6. **Melodius:** confirm the project name, and whether it should also appear in Recent works (needs a description and typology).
+7. **Office photo:** retake once the chairs are unwrapped and the decorations are down, then replace `public/studio/office.jpg` (3:2 landscape).
 
 ### Resolved
 
+- **Founder photos:** new portraits added (29 Dec 2026).
 - **Mission, Goals and What we do:** founders' wording added (14 Dec 2026).
 - **Services vs Recent works overlap:** resolved with dedicated service images (14 Dec 2026).
 

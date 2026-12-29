@@ -25,20 +25,20 @@ export default function Founders() {
           <h2 className="display-font max-w-2xl text-5xl leading-[0.98] tracking-[-0.04em] md:text-7xl">The people behind the spaces.</h2>
         </FadeInUp>
 
-        <div className="grid max-w-5xl gap-14 md:grid-cols-2 md:gap-10">
+        <div className="grid max-w-5xl grid-cols-2 gap-4 md:gap-10">
           {founders.map((founder, index) => (
             <FadeInUp key={founder.name} delay={index * 0.12}>
               <article>
                 <div className="aspect-[4/5] overflow-hidden">
                   <Portrait founder={founder} />
                 </div>
-                <div className="mt-6 border-t border-stone-900/25 pt-5">
-                  <p className="mb-3 text-xs uppercase tracking-[0.18em] text-emerald-800">Co-founder</p>
-                  <h3 className="display-font text-3xl tracking-[-0.02em] md:text-4xl">{founder.name}</h3>
+                <div className="mt-4 border-t border-stone-900/25 pt-4 md:mt-6 md:pt-5">
+                  <p className="mb-2 text-xs uppercase tracking-[0.18em] text-emerald-800 md:mb-3">Co-founder</p>
+                  <h3 className="display-font text-xl leading-tight tracking-[-0.02em] sm:text-3xl md:text-4xl">{founder.name}</h3>
                   <p className="mt-2 text-sm text-stone-700">{founder.credentials}</p>
                 </div>
-                {founder.bio ? <p className="mt-5 max-w-md text-base leading-7 text-stone-700">{founder.bio}</p> : null}
-                <ul className="mt-5 grid grid-cols-2 gap-2 text-xs uppercase tracking-[0.12em] text-stone-900">
+                {founder.bio ? <p className="mt-4 max-w-md text-sm leading-6 text-stone-700 md:mt-5 md:text-base md:leading-7">{founder.bio}</p> : null}
+                <ul className="mt-4 grid gap-2 text-xs text-stone-900 md:mt-5 md:grid-cols-2 md:uppercase md:tracking-[0.12em]">
                   {founder.focus.map((item) => <li key={item}>/ {item}</li>)}
                 </ul>
               </article>

@@ -7,12 +7,10 @@ import { services } from "@/data/siteData";
 const EASE = [0.21, 0.47, 0.32, 0.98];
 
 // Services list + "drawing sheet". Hovering, focusing or tapping a service swaps
-// the project shown on the sheet and updates its title block.
+// the image shown on the sheet.
 export default function Services() {
   const [active, setActive] = useState(0);
   const reduceMotion = useReducedMotion();
-  const current = services[active];
-  const sheetNumber = (index) => `S-${String(index + 1).padStart(2, "0")}`;
 
   return (
     <section id="services" className="border-t border-stone-300 px-6 py-20 md:px-12 md:py-32">
@@ -23,7 +21,7 @@ export default function Services() {
           <p className="mt-6 max-w-md text-base leading-7 text-stone-700">From the first sketch to the finished space.</p>
         </div>
 
-        {/* Drawing sheet: thin frame, image area, and a title block like an architectural drawing */}
+        {/* Drawing sheet: a thin frame around the image */}
         <figure id="services-sheet" aria-live="polite" className="self-center border border-stone-900 bg-white p-3 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <div className="relative aspect-[4/3] overflow-hidden bg-stone-50">
             {services.map((service, index) => (
@@ -40,20 +38,6 @@ export default function Services() {
               />
             ))}
           </div>
-
-          <figcaption className="mt-3 grid grid-cols-[1fr_auto] border border-stone-900 text-stone-900">
-            <div className="border-r border-stone-900 px-4 py-3">
-              <span className="block text-[10px] uppercase tracking-[0.16em] text-stone-500">Drawing</span>
-              <span className="display-font mt-1 block text-xl">{current.title}</span>
-              <span className="mt-0.5 block text-sm text-stone-600">{current.summary}</span>
-            </div>
-            <div className="px-4 py-3 text-right">
-              <span className="block text-[10px] uppercase tracking-[0.16em] text-stone-500">Sheet</span>
-              <span className="mt-1 block text-sm tabular-nums">
-                {sheetNumber(active)} / {String(services.length).padStart(2, "0")}
-              </span>
-            </div>
-          </figcaption>
         </figure>
 
         <ul className="border-t border-stone-300 lg:col-start-1 lg:row-start-2">

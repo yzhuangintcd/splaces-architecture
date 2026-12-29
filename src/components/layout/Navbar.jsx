@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useLenis } from "lenis/react";
 import { useEffect, useState } from "react";
 import AnimatedLogo, { EASE, LOGO_BUILD_MS } from "@/components/AnimatedLogo";
+import { introImage } from "@/data/siteData";
 
 const LINKS = [
   ["About", "#about"],
@@ -78,7 +79,11 @@ export default function Navbar() {
             aria-hidden="true"
             className={`${phase === "pending" ? "intro-failsafe " : ""}fixed inset-0 z-[100] bg-stone-900`}
             exit={{ opacity: 0, transition: { duration: 0.8, delay: 0.25, ease: EASE } }}
-          />
+          >
+            {/* The navy tint keeps the white logo readable; raise /60 to darken. */}
+            <img src={introImage} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-stone-900/60" />
+          </motion.div>
         ) : null}
       </AnimatePresence>
 
