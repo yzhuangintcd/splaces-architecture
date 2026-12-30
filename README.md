@@ -108,6 +108,10 @@ Add new images to `public/` (around 2000px wide JPEGs at most) and reference the
 
 ## Changelog
 
+### 30 Dec 2026
+
+- **About section:** the founders' own heading and text replace the placeholder copy. One grammar fix ("when they enhance the lifestyle of their users") and the clock emoji left out.
+
 ### 29 Dec 2026 (founder feedback)
 
 - **Opening animation:** the founders' house picture now sits behind the logo, under a navy tint (`bg-stone-900/60` in `Navbar.jsx`; file: `home-hero.jpg`, now the sharper 1672px version).
@@ -179,13 +183,13 @@ Add new images to `public/` (around 2000px wide JPEGs at most) and reference the
 
 1. **Project locations and years:** to be added to each project in `recentWorks`.
 2. **Founder bios:** two or three sentences each. Add as `bio` in `founders`.
-3. **About section copy:** "Personalized interiors for the way you live" and "We believe the best spaces feel inevitable…" are still placeholder text.
-4. **Service summaries:** the one-line summaries under each service are draft copy for the founders to confirm.
-5. **Hero image size:** the opening and first hero images are 1672px wide. Versions around 2400px wide would be sharper on large monitors.
-6. **Office photo:** retake once the chairs are unwrapped and the decorations are down, then replace `public/studio/office.jpg` (3:2 landscape).
+3. **Service summaries:** the one-line summaries under each service are draft copy for the founders to confirm.
+4. **Hero image size:** the opening and first hero images are 1672px wide. Versions around 2400px wide would be sharper on large monitors.
+5. **Office photo:** retake once the chairs are unwrapped and the decorations are down, then replace `public/studio/office.jpg` (3:2 landscape).
 
 ### Resolved
 
+- **About section copy:** founders' wording added (30 Dec 2026).
 - **Melodius:** hero photo only, not in Recent works (29 Dec 2026).
 - **Founder photo:** the founders are happy to keep the current picture (29 Dec 2026).
 - **Founder photos:** new portraits added (29 Dec 2026).
